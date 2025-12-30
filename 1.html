@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thiệp Mời Sinh Nhật</title>
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#fdecec;font-family:Segoe UI}
+.input,.card{width:720px;background:linear-gradient(#fff5f5,#ffffff);border-radius:36px;padding:56px;box-shadow:0 30px 60px rgba(0,0,0,.25);border:3px solid #dc2626}
+.input{text-align:center}
+.input h2{color:#991b1b}
+.input input{width:100%;padding:16px;border-radius:40px;border:2px solid #fca5a5;font-size:16px}
+.input button{margin-top:28px;padding:16px 46px;border:none;border-radius:40px;background:#b91c1c;color:#fff;font-size:16px;cursor:pointer}
+.card{display:none;position:relative;overflow:hidden}
+h1{text-align:center;color:#991b1b}
+.invite{text-align:center;font-size:18px;letter-spacing:2px;color:#7f1d1d;margin-top:24px}
+.guest-name{text-align:center;font-family:'Allura',cursive;font-size:58px;color:#991b1b;margin-bottom:36px}
+.info{color:#7f1d1d;font-size:18px;line-height:2}
+a{color:#b91c1c;font-weight:600;text-decoration:none}
+.decor{position:absolute;bottom:0;width:100%;height:140px;pointer-events:none}
+.emoji{position:absolute;bottom:-10px;font-size:26px;opacity:.6;animation:float 6s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-40px)}}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="input" id="input">
+  <h2>🎉 Sụp roai 🎉</h2>
+  <input id="nameInput" placeholder="Nhập tên của bạn">
+  <button onclick="openCard()">Nhấn dô đê</button>
+</div>
+
+<div class="card" id="card">
+  <h1>🎂 Sinh nhựt bạn Ngân siu cool:>> 🎂</h1>
+
+  <div class="invite">Mời bạn</div>
+  <div class="guest-name" id="nameShow"></div>
+
+  <div class="info">
+    ⏰ <b>Thời gian:</b> 17:00 – 01/01/2026<br>
+    📍 <b>Địa điểm:</b> Nhà cụa tui <br>
+    🗺️ <a href="https://maps.app.goo.gl/5aYDqVpprih3JBP77" target="_blank">Xem bản đồ</a><br><br>
+    ❤️ Phải tới sinh nhựt tui nhe, chắc chắn tới nhen. Oki?!
+    <div>Bạn nào thích thì tới sớm chơi nhen kekekekeek</div>
+  </div>
+
+  <div class="decor" id="decor"></div>
+</div>
+
+<script>
+function openCard(){
+  const n=nameInput.value.trim();
+  if(!n)return alert("Vui lòng nhập tên");
+  input.style.display="none";
+  card.style.display="block";
+  nameShow.textContent=n;
+  music.play();
+
+  const e=["🎈","🎉","🎂","❤️","✨","🥳"];
+  for(let i=0;i<14;i++){
+    let d=document.createElement("div");
+    d.className="emoji";
+    d.textContent=e[Math.floor(Math.random()*e.length)];
+    d.style.left=Math.random()*100+"%";
+    decor.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>
